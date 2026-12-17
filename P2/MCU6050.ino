@@ -1,4 +1,3 @@
-
 #include <Wire.h>
 #include <WiFi.h>
 #include <PubSubClient.h>
@@ -24,9 +23,9 @@ const int MQTT_PORT = 1883;
 
 // Topics MQTT
 #define T_COORDONNEES "MCU6050/coordonnees"
-#define T_CHUTE "tinyml/prediction/chute"
-#define T_REPOS "tinyml/prediction/repos"
-#define T_ACTIVITE "tinyml/prediction/activite"
+#define T_CHUTE "tinyml/MCU6050/chute"
+#define T_REPOS "tinyml/MCU6050/repos"
+#define T_ACTIVITE "tinyml/MCU6050/activite"
 
 // =====================================================
 // CONFIGURATION MPU6050
@@ -134,7 +133,8 @@ void publierPrediction(Prediction p) {
         snprintf(
             message,
             sizeof(message),
-            "{\"classe\":\"%s\","
+            "{\"source\":\"MCU6050\","
+            "\"classe\":\"%s\","
             "\"classe_modele\":\"%s\","
             "\"confiance\":%.4f,"
             "\"predite\":%s,"
